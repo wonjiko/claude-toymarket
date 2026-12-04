@@ -66,7 +66,7 @@ ORDER BY createdTime DESC LIMIT 5
 | Who | 요청자. 사용자가 다른 담당자를 지정하면 `notion-get-users`로 ID를 찾아 넣는다 |
 | Status | `TO-DO` |
 | ETA | **비워두지 않는다.** 사용자가 주지 않았으면 반드시 물어본다 |
-| Release | 사용자가 지정한 경우만. 옵션 문자열이 정확해야 하므로 아래 쿼리로 확인한다 |
+| Release | 상위 카드에 Release가 있으면 비워 둔다. 그 밖에는 사용자가 지정한 경우만 넣는다. 옵션 문자열이 정확해야 하므로 아래 쿼리로 확인한다 |
 | Priority | 사용자가 지정한 경우만 |
 | Tag | 사용자가 지정한 경우만 |
 | OKR | 사용자가 지정한 경우만 |
@@ -79,6 +79,8 @@ SELECT Release, createdTime
 FROM "collection://1d82973c-1a5f-81e6-9728-000b3e3cb467"
 WHERE Release IS NOT NULL ORDER BY createdTime DESC LIMIT 15
 ```
+
+상위 항목이 있으면 상위 카드를 fetch해 `Release`를 확인한다. 상위 카드에 값이 있는데 사용자가 하위 카드 Release를 지정했으면, 넣기 전에 상위 카드와 겹친다고 알리고 넣을지 묻는다. 하위 카드에 따로 단 Release는 상위 카드와 별개로 배포되는 작업으로 읽힌다.
 
 ### 6. 생성
 
